@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner | Mess Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-page="student-planner" data-nav="planner">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="dashboard.html">Mess Manager</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="dashboard.html" data-nav-key="dashboard">Dashboard</a></li>
+          <li><a href="packages.html" data-nav-key="packages">Packages</a></li>
+          <li><a href="planner.html" data-nav-key="planner">Planner</a></li>
+          <li><a href="menu.html" data-nav-key="menu">Menu</a></li>
+          <li><a href="index.html" data-logout="student">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="main-content" tabindex="-1">Meal Planner</h1>
+    <div id="page-msg" class="msg" role="status" hidden></div>
+
+    <form id="planner-form" class="card-form" method="post" aria-labelledby="main-content">
+      <div class="field">
+        <label for="plan-date">Date <span aria-hidden="true">*</span></label>
+        <input type="date" id="plan-date" name="date" data-error="plan-date-error" required>
+        <div id="plan-date-error" class="error-msg">Choose today or an upcoming date.</div>
+      </div>
+
+      <fieldset class="check-group">
+        <legend>Meals to attend</legend>
+        <label class="check-item" for="plan-b">
+          <input type="checkbox" id="plan-b" name="b" checked>
+          <span>Breakfast</span>
+        </label>
+        <label class="check-item" for="plan-l">
+          <input type="checkbox" id="plan-l" name="l" checked>
+          <span>Lunch</span>
+        </label>
+        <label class="check-item" for="plan-d">
+          <input type="checkbox" id="plan-d" name="d" checked>
+          <span>Dinner</span>
+        </label>
+      </fieldset>
+
+      <div>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+
+    <h2>Upcoming Schedule</h2>
+    <div tabindex="0" role="region" aria-labelledby="planner-caption" class="table-wrapper">
+      <table>
+        <caption id="planner-caption">Planned meals from today onward</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">B</th>
+            <th scope="col">L</th>
+            <th scope="col">D</th>
+          </tr>
+        </thead>
+        <tbody id="planner-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">Mess Manager &middot; Static GitHub Pages Prototype</footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Menu | Admin | Mess Manager</title>
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../app.js"></script>
+</head>
+<body data-page="admin-menu" data-nav="menu">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">Mess Manager</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" data-nav-key="students">Students</a></li>
+          <li><a href="payments.html" data-nav-key="payments">Payments</a></li>
+          <li><a href="packages.html" data-nav-key="packages">Packages</a></li>
+          <li><a href="menu.html" data-nav-key="menu">Menu</a></li>
+          <li><a href="../index.html" data-logout="admin">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="main-content" tabindex="-1">Daily Menu</h1>
+    <div id="page-msg" class="msg" role="status" hidden></div>
+
+    <form id="admin-menu-form" class="card-form" method="post" aria-label="Save daily menu">
+      <div class="field">
+        <label for="menu-date">Date <span aria-hidden="true">*</span></label>
+        <input type="date" id="menu-date" name="date" required>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="menu-b">Breakfast</label>
+          <input type="text" id="menu-b" name="b">
+        </div>
+
+        <div class="field">
+          <label for="menu-l">Lunch</label>
+          <input type="text" id="menu-l" name="l">
+        </div>
+
+        <div class="field">
+          <label for="menu-d">Dinner</label>
+          <input type="text" id="menu-d" name="d">
+        </div>
+      </div>
+
+      <div>
+        <button type="submit">Save menu</button>
+      </div>
+    </form>
+
+    <h2>Recent Menus</h2>
+    <div tabindex="0" role="region" aria-labelledby="admin-menu-caption" class="table-wrapper">
+      <table>
+        <caption id="admin-menu-caption">Recent 14 daily menus</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Breakfast</th>
+            <th scope="col">Lunch</th>
+            <th scope="col">Dinner</th>
+          </tr>
+        </thead>
+        <tbody id="menu-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">Mess Manager &middot; Static GitHub Pages Prototype</footer>
+</body>
+</html>

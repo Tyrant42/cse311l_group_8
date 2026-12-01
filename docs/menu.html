@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Menu | Mess Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-page="student-menu" data-nav="menu">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="dashboard.html">Mess Manager</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="dashboard.html" data-nav-key="dashboard">Dashboard</a></li>
+          <li><a href="packages.html" data-nav-key="packages">Packages</a></li>
+          <li><a href="planner.html" data-nav-key="planner">Planner</a></li>
+          <li><a href="menu.html" data-nav-key="menu">Menu</a></li>
+          <li><a href="index.html" data-logout="student">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="main-content" tabindex="-1">Daily Menu</h1>
+    <div id="page-msg" class="msg" role="status" hidden></div>
+
+    <search>
+      <form id="menu-date-form" class="card-form" method="get" action="menu.html" aria-label="Filter daily menu by date">
+        <div class="form-row">
+          <div class="field">
+            <label for="menu-date">Menu date</label>
+            <input type="date" id="menu-date" name="date" required>
+          </div>
+          <div>
+            <button type="submit">Show</button>
+          </div>
+        </div>
+      </form>
+    </search>
+
+    <div id="menu-box" class="box"></div>
+
+    <h2 id="rate-heading">Rate a meal</h2>
+    <form id="rate-form" class="card-form" method="post" aria-labelledby="rate-heading">
+      <div class="form-row">
+        <div class="field">
+          <label for="meal-type">Meal</label>
+          <select id="meal-type" name="type">
+            <option value="breakfast">breakfast</option>
+            <option value="lunch">lunch</option>
+            <option value="dinner">dinner</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="meal-rating">Rating</label>
+          <select id="meal-rating" name="rating">
+            <option value="5">5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="meal-comment">Comment</label>
+          <input type="text" id="meal-comment" name="comment" maxlength="255">
+        </div>
+      </div>
+
+      <div>
+        <button type="submit">Submit</button>
+      </div>
+    </form>
+
+    <h2>Submitted Ratings</h2>
+    <div tabindex="0" role="region" aria-labelledby="ratings-caption" class="table-wrapper">
+      <table>
+        <caption id="ratings-caption">Meal ratings for the selected date</caption>
+        <thead>
+          <tr>
+            <th scope="col">Student</th>
+            <th scope="col">Meal</th>
+            <th scope="col">Rating</th>
+            <th scope="col">Comment</th>
+          </tr>
+        </thead>
+        <tbody id="ratings-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="site-footer">Mess Manager &middot; Static GitHub Pages Prototype</footer>
+</body>
+</html>
