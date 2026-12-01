@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | Mess Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body data-page="register">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">Mess Manager</a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">Menu</button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="login.html">Student Login</a></li>
+          <li><a href="register.html" aria-current="page">Register</a></li>
+          <li><a href="admin/login.html">Admin Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="main-content" tabindex="-1">Student Registration</h1>
+    <div id="page-msg" class="msg" role="status" hidden></div>
+
+    <form id="register-form" class="card-form" method="post" aria-labelledby="main-content">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name <span aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" enterkeyhint="next" data-error="name-error" required>
+          <div id="name-error" class="error-msg">Please enter your full name.</div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            data-error="email-error"
+            required
+          >
+          <div id="email-error" class="error-msg">Enter a valid email address.</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" enterkeyhint="next">
+        </div>
+
+        <div class="field">
+          <label for="room">Room no</label>
+          <input type="text" id="room" name="room" enterkeyhint="next">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password <span aria-hidden="true">*</span></label>
+        <span id="password-hint" class="hint">At least 4 characters.</span>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="new-password"
+            minlength="4"
+            enterkeyhint="done"
+            aria-describedby="password-hint"
+            data-error="password-error"
+            required
+          >
+          <button type="button" class="toggle-password btn-secondary" data-target="password" aria-pressed="false" aria-label="Show password">Show</button>
+        </div>
+        <div id="password-error" class="error-msg">Password must be at least 4 characters.</div>
+      </div>
+
+      <div>
+        <button type="submit">Register</button>
+      </div>
+    </form>
+
+    <p><a href="login.html">Already have an account? Login</a></p>
+  </main>
+
+  <footer class="site-footer">Mess Manager &middot; Static GitHub Pages Prototype</footer>
+</body>
+</html>
